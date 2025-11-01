@@ -1,8 +1,10 @@
-import { useEffect } from "react";
-import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
+// import hooks, useEffect dari react
 
-import { movieSchema } from "../schemas/movieSchema";
+// import useForm dari react-hook-form
+
+// import zodResolver dari @hookform/resolvers/zod
+
+// import movieSchema untuk validasi form
 
 /**
  * Hook untuk mengelola form movie
@@ -10,50 +12,25 @@ import { movieSchema } from "../schemas/movieSchema";
  * @param {*} onSubmit 
  * @returns { register, formState: { errors }, handleFormSubmit }
  */
-export const useMovieForm = (initialData, onSubmit) => {
-  const form = useForm({
-    resolver: zodResolver(movieSchema),
-    defaultValues: formatInitialData(initialData),
-  });
+export const useMovieForm = () => {
+  // Membuat form dengan react-hook-form dan zodResolver
 
-  const { reset, handleSubmit } = form;
+  // Destructuring form methods dan state
 
-  useEffect(() => {
-    if (initialData) {
-      reset(formatInitialData(initialData));
-    }
-  }, [initialData, reset]);
+  // Effect untuk mereset form saat initialData berubah
 
-  const handleFormSubmit = handleSubmit((data) => {
-    const formatted = formatSubmitData(data);
-    onSubmit(formatted);
-    reset();
-  });
+  // Handle submit form
 
-  return { ...form, handleFormSubmit };
 };
 
 /* 🔧 Helper untuk format data masuk */
-function formatInitialData(data) {
-  if (!data) return {};
-
-  return {
-    ...data,
-    release_date: data.release_date
-      ? new Date(data.release_date).toISOString().split("T")[0]
-      : "",
-    genre: Array.isArray(data.genre) ? data.genre.join(", ") : data.genre || "",
-  };
-}
+// function formatInitialData() {
+  // jika data kosong, kembalikan objek kosong
+  
+  // return data dengan format release_date dan genre yang sesuai
+// }
 
 /* 🔧 Helper untuk format data keluar (kirim ke backend) */
-function formatSubmitData(data) {
-  return {
-    ...data,
-    genre: Array.isArray(data.genre)
-      ? data.genre
-      : data.genre
-        ? data.genre.split(",").map((g) => g.trim())
-        : [],
-  };
-}
+// function formatSubmitData() {
+  // return data dengan format genre yang sesuai
+// }
